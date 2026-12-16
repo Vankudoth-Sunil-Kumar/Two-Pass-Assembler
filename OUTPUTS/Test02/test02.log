@@ -1,0 +1,15 @@
+Error at line 5: Duplicate label definition: 'label'
+Error at line 6: Undefined label or invalid number: 'nonesuch'
+Error at line 7: Undefined label or invalid number: '08ge'
+Error at line 8: Missing operand for 'ldc'
+Error at line 9: Unexpected operand for 'add' (takes no operand)
+Error at line 10: Undefined label or invalid number: '5,'
+Error at line 11: Unknown mnemonic: '0def:'
+Error at line 12: Unknown mnemonic: 'fibble'
+Error at line 13: Unknown mnemonic: '0def'
+
+Warning at line 0: No HALT instruction found in program
+Warning at line 4: Unused label: 'label'
+
+Total errors: 9
+Total warnings: 2

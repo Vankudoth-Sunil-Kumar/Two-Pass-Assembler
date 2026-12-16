@@ -1,0 +1,5 @@
+Warning at line 0: No HALT instruction found in program
+Warning at line 5: Unused label: 'label'
+
+Total errors: 0
+Total warnings: 2

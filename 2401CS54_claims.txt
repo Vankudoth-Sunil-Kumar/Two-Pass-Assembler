@@ -1,0 +1,149 @@
+CS2206 MiniProject - Claims File
+Name: Vankudoth Sunil Kumar
+Roll Number: 2401CS54
+Language : C++
+Declaration: I am the sole author of this work.
+
+
+ASSEMBLER CLAIMS (asm.cpp)
+===========================================================================
+
+1. TWO-PASS ASSEMBLER
+   - Implemented as a single C++ routine performing two passes over the source.
+   - First pass: reads all lines, strips comments, assigns PC values, collects
+     all label addresses into a symbol table.
+   - Second pass: resolves all operands generates
+     32-bit machine words, writes binary object file.
+
+2. ERROR DETECTION AND REPORTING
+   - Detects and reports duplicate label definitions.
+   - Detects and reports undefined labels / invalid operands.
+   - Detects and reports unknown mnemonics.
+   - Detects and reports invalid label names.
+   - Detects and reports extra tokens on a line.
+   - Detects and reports missing operands where required.
+   - Errors are written to a .log file. Object file is NOT produced if errors exist.
+   - Warnings are issued for unused labels and missing HALT.
+
+3. LISTING FILE (.lst)
+   - Produces a formatted listing file showing:
+       PC (hex)  |  machine word (hex)  |  mnemonic  operand
+   - Labels appear on their own line with their PC address.
+   - data directives shown with their value.
+   - SET pseudo-instructions shown but emit no machine word.
+
+4. INSTRUCTION TABLE
+   - Full table of all 19 SIMPLEX instructions with opcodes and operand flags.
+   - Supports: ldc, adc, ldl, stl, ldnl, stnl, add, sub, shl, shr, adj,
+               a2sp, sp2a, call, return, brz, brlz, br, HALT,SET
+
+5. ASSEMBLES TEST PROGRAMS
+   - test01.asm: basic program with forward references, data, labels.
+   - test02.asm: error detection test (all error types).
+   - test03.asm: SET pseudo-instruction test.
+   - test04.asm (triangle program from spec): assembles and runs correctly.
+     Executes 47,654 instructions and HALTs.
+
+6. ADDITIONAL TEST PROGRAMS
+   - test05.asm: Sum of array [10,20,30,40,50] = 150 (0x96). VERIFIED correct.
+   - test06.asm: min of two numbers a = 15 b = 9 {result = 0x00000009}. VERIFIED correct.
+   - test07.asm:  tests forward reference resolution, SP-relative memory 
+     read/write using stl/ldl, and signed conditional branching using brlz, 
+     looping 5 times before falling through to HALT. VERIFIED correct.
+
+7. SET PSEUDO-INSTRUCTION
+   - SET assigns a numeric value to a label.
+   - SET emits NO machine word (does not advance PC).
+   - SET label is usable as an operand in subsequent instructions.
+
+8. LABEL NAME SUPPORT
+   - Label names support letters, digits, and underscores.
+   - First character must be a letter.
+
+
+EMULATOR CLAIMS (emu.cpp)
+===========================================================================
+
+1. LOADS OBJECT FILE
+   - Reads binary .o file produced by asm.cpp into a 1M word memory array.
+   - Reports number of words loaded.
+
+2. EXECUTES ALL 19 OPCODES CORRECTLY
+   - All 19 SIMPLEX instructions implemented correctly.
+   - PC is incremented BEFORE instruction executes .
+   - Signed 24-bit operand sign-extension implemented correctly.
+   - Branch/call offsets computed relative to post-increment PC .
+   - Executes test04.o (triangle program) producing correct result. VERIFIED.
+
+3. DETECTS ERRANT PROGRAMS
+   - Stops and reports error if PC goes out of bounds.
+   - Stops and reports error if memory address is out of range (ldl/stl/ldnl/stnl).
+   - Stops and reports error if unknown opcode is encountered.
+   - Stops after 100,000 steps with clear error message (infinite loop detection).
+   - Trace display limited to 1000 rows to prevent terminal flood.
+
+4. INTERACTIVE MENU
+   - Interactive command-line menu with 5 commands:
+       -before   register values before each instruction  -> before.txt
+       -after    register values after  each instruction  -> after.txt
+       -trace    full before | memory word | after table  -> trace.txt
+       -isa      instruction set reference table          -> isa.txt
+       -dump     memory dump                              -> dump.txt
+       0         exit
+
+5. BEFORE FILE (before.txt)
+   - Shows all 4 register values (A, B, SP, PC) in hex BEFORE each instruction.
+   - One line per instruction, from step 1 to HALT.
+   - Format: Step N | A= XXXXXXXX | B= XXXXXXXX | SP= XXXXXXXX | PC= XXXXXXXX
+
+6. AFTER FILE (after.txt)
+   - Shows all 4 register values (A, B, SP, PC) in hex AFTER each instruction.
+   - One line per instruction, from step 1 to HALT.
+   - Format: Step N | A= XXXXXXXX | B= XXXXXXXX | SP= XXXXXXXX | PC= XXXXXXXX
+
+7. TRACE FILE (trace.txt)
+   - Full instruction trace table:
+       BEFORE (A,B,SP,PC) | Instr No | Memory word | Mnemonic+Operand | AFTER (A,B,SP,PC)
+   - All values shown in hexadecimal.
+   - Memory column shows the raw 32-bit machine word fetched.
+   - Mnemonic+Operand shows the decoded instruction with hex operand.
+   - File always contains the full trace even when terminal display is truncated.
+
+8. ISA FILE (isa.txt)
+   - Table of all 19 SIMPLEX instructions.
+   - Columns: Opcode | Mnemonic | Operand type | Operation description.
+
+9. DUMP FILE (dump.txt)
+   - Memory dump of all loaded words.
+   - Format: Address followed by up to 4 words per line, all in hex.
+
+
+FILES SUBMITTED
+===========================================================================
+
+  asm.cpp       - Two-pass SIMPLEX assembler
+  emu.cpp       - Interactive SIMPLEX emulator
+  test01.asm    - Basic program: ldc, br, data, forward references
+  test02.asm    - Error detection: all error types demonstrated
+  test03.asm    - SET pseudo-instruction demonstration
+  test04.asm    - Triangle program (from spec), 47654 instructions
+  test05.asm    - Sum of array [10,20,30,40,50] = 150
+  test06.asm    - min of two numbers a = 15 b = 9 {result = 0x00000009}
+  test07.asm    - memory access test program
+  claims        - This file
+
+BUILD INSTRUCTIONS
+===========================================================================
+
+  g++ asm.cpp -o asm   (for running asm file)
+  g++ emu.cpp -o emu   (for running emu file)
+
+  ./asm test04.asm    (for producing output for asm file through assembler)
+  ./emu test04.o      (for producing output for .o file through emulator)
+
+
+                         ~ Thanks
+
+                                                                 - by
+                                                                   Vankudoth Sunil Kumar
+                                                                   2401CS54

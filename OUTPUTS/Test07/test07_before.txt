@@ -1,0 +1,41 @@
+REGISTER VALUES BEFORE EACH INSTRUCTION
+----------------------------------------------------------------------
+Step        A             B             SP            PC
+----------------------------------------------------------------------
+Step      1  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000000
+Step      2  |  A= 0000000B  |  B= 00000000  |  SP= 00000000  |  PC= 00000001
+Step      3  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000002
+Step      4  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000003
+Step      5  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000004
+Step      6  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000005
+Step      7  |  A= 00000001  |  B= 00000000  |  SP= 00000000  |  PC= 00000006
+Step      8  |  A= 00000000  |  B= 00000000  |  SP= 00000000  |  PC= 00000007
+Step      9  |  A= 00000001  |  B= 00000000  |  SP= 00000000  |  PC= 00000008
+Step     10  |  A= FFFFFFFC  |  B= 00000000  |  SP= 00000000  |  PC= 00000009
+Step     11  |  A= FFFFFFFC  |  B= 00000000  |  SP= 00000000  |  PC= 00000004
+Step     12  |  A= 00000001  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000005
+Step     13  |  A= 00000002  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000006
+Step     14  |  A= FFFFFFFC  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000007
+Step     15  |  A= 00000002  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000008
+Step     16  |  A= FFFFFFFD  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000009
+Step     17  |  A= FFFFFFFD  |  B= FFFFFFFC  |  SP= 00000000  |  PC= 00000004
+Step     18  |  A= 00000002  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000005
+Step     19  |  A= 00000003  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000006
+Step     20  |  A= FFFFFFFD  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000007
+Step     21  |  A= 00000003  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000008
+Step     22  |  A= FFFFFFFE  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000009
+Step     23  |  A= FFFFFFFE  |  B= FFFFFFFD  |  SP= 00000000  |  PC= 00000004
+Step     24  |  A= 00000003  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000005
+Step     25  |  A= 00000004  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000006
+Step     26  |  A= FFFFFFFE  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000007
+Step     27  |  A= 00000004  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000008
+Step     28  |  A= FFFFFFFF  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000009
+Step     29  |  A= FFFFFFFF  |  B= FFFFFFFE  |  SP= 00000000  |  PC= 00000004
+Step     30  |  A= 00000004  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 00000005
+Step     31  |  A= 00000005  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 00000006
+Step     32  |  A= FFFFFFFF  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 00000007
+Step     33  |  A= 00000005  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 00000008
+Step     34  |  A= 00000000  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 00000009
+Step     35  |  A= 00000000  |  B= FFFFFFFF  |  SP= 00000000  |  PC= 0000000A
+----------------------------------------------------------------------
+HALT found
