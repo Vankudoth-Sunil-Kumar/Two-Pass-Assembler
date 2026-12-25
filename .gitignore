@@ -1,0 +1,29 @@
+# Compiled binaries
+asm
+emu
+*.exe
+*.out
+*.obj
+
+# Generated assembler outputs in root or tests/
+*.o
+*.lst
+*.log
+*.mc
+
+# Generated emulator outputs in root or tests/
+*_before.txt
+*_after.txt
+*_trace.txt
+*_isa.txt
+*_dump.txt
+test*.txt
+BubbleSort.txt
+
+# Keep pre-generated reference outputs
+!OUTPUTS/**
+
+# IDE / OS files
+.vscode/
+.DS_Store
+Thumbs.db
